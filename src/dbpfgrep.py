@@ -180,7 +180,7 @@ def main() -> int:
     file1 = next(files_iter, None)
     file2 = next(files_iter, None)
     files_iter = itertools.chain([file1, file2], files_iter) if file2 is not None else [file1] if file1 is not None else []
-    print_filename = file2 is not None
+    print_filename = (file2 is not None) or args.name_only
 
     for filepath in files_iter:
         print_index(filepath, patterns=patterns, print_filename=print_filename, name_only=args.name_only, color=not args.no_color)
